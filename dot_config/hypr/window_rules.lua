@@ -4,6 +4,23 @@ end
 
 hl.layer_rule({ match = { namespace = "^omasnap$" }, no_anim = true, animation = "none" })
 
+-- Noctalia animates its own surfaces; Hyprland layer animations on top cause glitches
+local noctalia_layers = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$"
+hl.layer_rule({ name = "noctalia-no-anim", match = { namespace = noctalia_layers }, no_anim = true })
+hl.layer_rule({
+	name = "noctalia-blur",
+	match = { namespace = noctalia_layers },
+	ignore_alpha = 0.5,
+	blur = true,
+	blur_popups = true,
+})
+rule({
+	name = "noctalia-settings",
+	match = { class = "^dev\\.noctalia\\.Noctalia$" },
+	float = true,
+	size = "monitor_w*0.4 monitor_h*0.85",
+})
+
 -- from Omarchy: apps can't maximize themselves out of the tiling layout
 rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
 -- from Omarchy: fixes XWayland drag-and-drop ghost windows stealing focus
@@ -84,7 +101,6 @@ rule({ name = "windowrule-53", match = { class = "^Cursor$" }, workspace = "5" }
 rule({ name = "windowrule-54", match = { class = "^Spotify$" }, workspace = "6" })
 rule({ name = "windowrule-55", match = { class = "^cava$" }, workspace = "6" })
 rule({ name = "zoom-workspace", match = { class = "^(zoom|Zoom|us\\.zoom\\.Zoom)$" }, workspace = "3" })
-rule({ name = "windowrule-57", match = { class = "^(waybar)$" }, workspace = "10 silent" })
 rule({ name = "windowrule-58", match = { class = "^([Tt]hunderbird)$" }, workspace = "1" })
 rule({ name = "windowrule-59", match = { class = "^(eu.betterbird.Betterbird)$" }, workspace = "1" })
 rule({ name = "windowrule-60", match = { class = "^(org.gnome.Evolution)$" }, workspace = "1" })

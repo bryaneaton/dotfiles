@@ -22,37 +22,37 @@ hl.bind("SUPER + Return", sh("/usr/bin/wezterm-gui start --always-new-process"),
 hl.bind("SUPER + B", sh("google-chrome-stable"), { description = "Browser" })
 hl.bind("SUPER + N", sh("wezterm start --always-new-process"), { description = "Terminal (wezterm)" })
 hl.bind("SUPER + E", sh("thunar"), { description = "File manager" })
-hl.bind("SUPER + R", sh("walker"), { description = "App launcher" })
-hl.bind("SUPER + Space", sh("walker"), { description = "App launcher" })
+hl.bind("SUPER + R", sh("noctalia msg panel-toggle launcher"), { description = "App launcher" })
+hl.bind("SUPER + Space", sh("noctalia msg panel-toggle launcher"), { description = "App launcher" })
 hl.bind("SUPER + M", hl.dsp.dpms("on"), { description = "Turn displays on" })
 hl.bind("SUPER + TAB", hl.dsp.focus({ workspace = "previous" }), { description = "Previous workspace" })
 
 hl.bind(
 	"XF86AudioRaiseVolume",
-	sh("pamixer -i 5 && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-up 5"),
 	{ repeating = true, locked = true, description = "Volume up" }
 )
 hl.bind(
 	"XF86AudioLowerVolume",
-	sh("pamixer -d 5 && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-down 5"),
 	{ repeating = true, locked = true, description = "Volume down" }
 )
 hl.bind(
 	"XF86AudioMute",
-	sh("pamixer -t && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-mute"),
 	{ locked = true, description = "Mute" }
 )
 hl.bind(
 	"ALT + XF86AudioRaiseVolume",
-	sh("pamixer -i 1 && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-up 1"),
 	{ repeating = true, locked = true, description = "Volume up 1%" }
 )
 hl.bind(
 	"ALT + XF86AudioLowerVolume",
-	sh("pamixer -d 1 && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-down 1"),
 	{ repeating = true, locked = true, description = "Volume down 1%" }
 )
-hl.bind("XF86AudioMicMute", sh("pamixer --default-source -t"), { locked = true, description = "Mute microphone" })
+hl.bind("XF86AudioMicMute", sh("noctalia msg mic-mute"), { locked = true, description = "Mute microphone" })
 hl.bind("XF86AudioPlay", sh("playerctl play-pause"), { locked = true, description = "Play/pause" })
 hl.bind("XF86AudioPause", sh("playerctl play-pause"), { locked = true, description = "Play/pause" })
 hl.bind("XF86AudioNext", sh("playerctl next"), { locked = true, description = "Next track" })
@@ -61,29 +61,40 @@ hl.bind("XF86AudioPrev", sh("playerctl previous"), { locked = true, description 
 -- Media controls for keyboards without media keys
 hl.bind(
 	"SUPER + ALT + Up",
-	sh("pamixer -i 5 && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-up 5"),
 	{ repeating = true, locked = true, description = "Volume up" }
 )
 hl.bind(
 	"SUPER + ALT + Down",
-	sh("pamixer -d 5 && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-down 5"),
 	{ repeating = true, locked = true, description = "Volume down" }
 )
 hl.bind(
 	"SUPER + ALT + M",
-	sh("pamixer -t && ~/.config/hypr/scripts/volume_notify"),
+	sh("noctalia msg volume-mute"),
 	{ locked = true, description = "Mute" }
 )
-hl.bind("SUPER + ALT + SHIFT + M", sh("pamixer --default-source -t"), { locked = true, description = "Mute microphone" })
+hl.bind("SUPER + ALT + SHIFT + M", sh("noctalia msg mic-mute"), { locked = true, description = "Mute microphone" })
 hl.bind("SUPER + ALT + Space", sh("playerctl play-pause"), { locked = true, description = "Play/pause" })
 hl.bind("SUPER + ALT + Right", sh("playerctl next"), { locked = true, description = "Next track" })
 hl.bind("SUPER + ALT + Left", sh("playerctl previous"), { locked = true, description = "Previous track" })
 
--- Notifications (mako)
-hl.bind("SUPER + comma", sh("makoctl dismiss"), { description = "Dismiss last notification" })
-hl.bind("SUPER + SHIFT + comma", sh("makoctl dismiss --all"), { description = "Dismiss all notifications" })
-hl.bind("SUPER + ALT + comma", sh("makoctl invoke"), { description = "Invoke last notification" })
-hl.bind("SUPER + SHIFT + ALT + comma", sh("makoctl restore"), { description = "Restore last notification" })
+-- Notifications (noctalia)
+hl.bind("SUPER + comma", sh("noctalia msg notification-clear-active"), { description = "Dismiss notifications" })
+hl.bind("SUPER + SHIFT + comma", sh("noctalia msg notification-dnd-toggle"), { description = "Toggle Do Not Disturb" })
+hl.bind("SUPER + ALT + comma", sh("noctalia msg notification-invoke-latest"), { description = "Invoke last notification" })
+hl.bind(
+	"SUPER + SHIFT + ALT + comma",
+	sh("noctalia msg panel-toggle control-center notifications"),
+	{ description = "Notification history" }
+)
+
+-- Noctalia shell
+hl.bind("SUPER + A", sh("noctalia msg panel-toggle control-center"), { description = "Control center" })
+hl.bind("SUPER + Escape", sh("noctalia msg panel-toggle session"), { description = "Session menu" })
+hl.bind("SUPER + W", sh("noctalia msg panel-toggle wallpaper"), { description = "Wallpaper picker" })
+hl.bind("SUPER + F2", sh("noctalia msg settings-toggle"), { description = "Noctalia settings" })
+hl.bind("SUPER + SHIFT + B", sh("noctalia msg bar-toggle"), { description = "Toggle bar" })
 
 hl.bind("SUPER + F1", sh("~/.config/hypr/scripts/keybindings_menu"), { description = "Show key bindings" })
 
@@ -106,12 +117,12 @@ end, { description = "Reset zoom" })
 
 hl.bind(
 	"XF86MonBrightnessUp",
-	sh("brightnessctl set 100+ && ~/.config/hypr/scripts/brightness_notify"),
+	sh("noctalia msg brightness-up"),
 	{ repeating = true, description = "Brightness up" }
 )
 hl.bind(
 	"XF86MonBrightnessDown",
-	sh("brightnessctl set 100- && ~/.config/hypr/scripts/brightness_notify"),
+	sh("noctalia msg brightness-down"),
 	{ repeating = true, description = "Brightness down" }
 )
 

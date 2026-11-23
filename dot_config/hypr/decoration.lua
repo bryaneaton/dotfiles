@@ -101,7 +101,7 @@ hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "smoothIn" })
 hl.animation({ leaf = "fadeDim", enabled = true, speed = 3, bezier = "smoothIn" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "default" })
 
--- layer animations (walker, notifications, waybar) from Omarchy
+-- layer animations from Omarchy
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
 hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1.0 } } })
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
