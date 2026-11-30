@@ -20,6 +20,7 @@ hl.bind("SUPER + SHIFT + M", sh("uwsm stop"), { description = "Log out" })
 
 hl.bind("SUPER + Return", sh("/usr/bin/wezterm-gui start --always-new-process"), { description = "Terminal" })
 hl.bind("SUPER + B", sh("google-chrome-stable"), { description = "Browser" })
+hl.bind("SUPER + SHIFT + O", sh("google-chrome-stable --profile-directory=Default --app-id=eoficlgicibekocmfdomjbfnjmehnhcd"), { description = "Outlook" })
 hl.bind("SUPER + N", sh("wezterm start --always-new-process"), { description = "Terminal (wezterm)" })
 hl.bind("SUPER + E", sh("thunar"), { description = "File manager" })
 hl.bind("SUPER + R", sh("noctalia msg panel-toggle launcher"), { description = "App launcher" })

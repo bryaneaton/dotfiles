@@ -115,6 +115,7 @@ rule({ name = "windowrule-68", match = { class = "^([Ss]ignal)$" }, workspace = 
 rule({ name = "windowrule-69", match = { class = "^jetbrains-pycharm-ce$" }, opaque = true, workspace = "4" })
 rule({ name = "windowrule-70", match = { class = "^(jetbrains-studio)$" }, workspace = "7" })
 rule({ name = "windowrule-71", match = { class = "^([Ss]lack)$" }, workspace = "3" })
+rule({ name = "outlook-pwa", match = { class = "^(chrome-eoficlgicibekocmfdomjbfnjmehnhcd-Default)$" }, workspace = "3" })
 rule({ name = "tmog-workspace", match = { class = "^com\\.tmog\\.taskmanager$" }, workspace = "5", fullscreen = false })
 rule({
 	name = "windowrule-72",
@@ -177,6 +178,10 @@ hl.on("window.title", function(w)
 	if t:match("^Zoom Workplace %- %a+ account$") then
 		if w.floating then
 			hl.dispatch(hl.dsp.window.float({ action = "unset", window = w }))
+		end
+		local ws = w.workspace
+		if not (ws and ws.id == 3) then
+			hl.dispatch(hl.dsp.window.move({ window = w, workspace = 3, follow = false }))
 		end
 	elseif t == "Zoom Meeting" or t == "Zoom Webinar" or t == "Meeting" then
 		if w.floating then
@@ -313,3 +318,95 @@ rule({
 	center = true,
 	size = "900 700",
 })
+
+-- Workspace 3: Slack as the master on the left, Zoom stacked above Outlook on the right.
+-- Windows can open in any order, so re-sort the tiles whenever one of them lands there.
+hl.workspace_rule({ workspace = "3", layout = "master" })
+
+local WS3_RANK = {
+	slack = 1,
+	Slack = 1,
+	zoom = 2,
+	Zoom = 2,
+	["us.zoom.Zoom"] = 2,
+	["chrome-eoficlgicibekocmfdomjbfnjmehnhcd-Default"] = 3,
+}
+
+local function xy(v)
+	return v.x or v[1], v.y or v[2]
+end
+
+local function arrange_ws3()
+	local ws = hl.get_workspace(3)
+	if not ws or ws.tiled_layout ~= "master" then
+		return
+	end
+	local tiles = {}
+	for _, w in ipairs(hl.get_workspace_windows(3)) do
+		if not w.floating and not w.hidden then
+			tiles[#tiles + 1] = w
+		end
+	end
+	if #tiles < 2 then
+		return
+	end
+	table.sort(tiles, function(a, b)
+		local ax, ay = xy(a.at)
+		local bx, by = xy(b.at)
+		if ax ~= bx then
+			return ax < bx
+		end
+		return ay < by
+	end)
+	local desired = {}
+	for i, w in ipairs(tiles) do
+		desired[i] = { w = w, rank = WS3_RANK[w.class] or 99, pos = i }
+	end
+	table.sort(desired, function(a, b)
+		if a.rank ~= b.rank then
+			return a.rank < b.rank
+		end
+		return a.pos < b.pos
+	end)
+
+	local active = hl.get_active_window()
+	local moved = false
+	for i = 1, #tiles do
+		local want = desired[i].w
+		if tiles[i].address ~= want.address then
+			hl.dispatch(hl.dsp.focus({ window = want }))
+			hl.dispatch(hl.dsp.window.swap({ target = tiles[i] }))
+			for j = i + 1, #tiles do
+				if tiles[j].address == want.address then
+					tiles[j] = tiles[i]
+					break
+				end
+			end
+			tiles[i] = want
+			moved = true
+		end
+	end
+	if moved and active then
+		hl.dispatch(hl.dsp.focus({ window = active }))
+	end
+end
+
+local ws3_timer
+local function schedule_ws3()
+	if ws3_timer then
+		ws3_timer:set_enabled(false)
+	end
+	ws3_timer = hl.timer(arrange_ws3, { timeout = 300, type = "oneshot" })
+end
+
+hl.on("window.open", function(w)
+	if w and WS3_RANK[w.class] then
+		schedule_ws3()
+	end
+end)
+hl.on("window.move_to_workspace", schedule_ws3)
+hl.on("window.title", function(w)
+	if is_zoom(w) and w.workspace and w.workspace.id == 3 then
+		schedule_ws3()
+	end
+end)
