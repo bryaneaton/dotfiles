@@ -1,4 +1,25 @@
 README.md
+install.sh
+
+{{- if eq .chezmoi.os "darwin" }}
+# --- Linux-only: don't install on macOS ---
+.profile
+.zshrc
+.config/gtk-3.0
+.config/gtk-4.0
+.config/hypr
+.config/Kvantum
+.config/mako
+.config/niri
+.config/noctalia
+.config/qt5ct
+.config/swaylock
+.config/systemd
+.config/waybar
+.config/wireplumber
+.config/wlogout
+.config/wofi
+{{- end }}
 
 # --- secrets: never track ---
 .config/fish/secrets.fish
@@ -34,3 +55,4 @@ README.md
 **/nohup.out
 **/.idea/**
 **/.claude/**
+**/.DS_Store

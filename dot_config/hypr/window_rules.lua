@@ -88,7 +88,7 @@ rule({
 })
 rule({ name = "windowrule-48", match = { title = "cava$" }, opacity = "1.0 1.0 1.0", tile = true })
 rule({ name = "windowrule-49", match = { title = "^(.*)cava(.*)$" }, opacity = "1.0 override" })
-rule({ name = "windowrule-50", match = { class = "^hoi4$" }, fullscreen = true, monitor = "DP-2", workspace = "10" })
+rule({ name = "windowrule-50", match = { class = "^hoi4(\\.exe)?$" }, fullscreen = true, monitor = "DP-2", workspace = "10" })
 rule({
 	name = "windowrule-51",
 	match = { class = "^steam_app_\\d+$" },

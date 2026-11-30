@@ -2,4 +2,4 @@
 Description=Is Dock Script
 
 [Service]
-ExecStart=/home/bryan/.config/hypr/scripts/is_dock.sh
+ExecStart=%h/.config/hypr/scripts/is_dock.sh
