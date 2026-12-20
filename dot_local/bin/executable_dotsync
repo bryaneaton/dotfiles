@@ -5,26 +5,13 @@
 #   dotsync -m "message"          custom commit message
 #   dotsync ~/.config/foo ...     also start tracking new files/dirs
 #   dotsync -n                    dry run: show what would change
-#
-# Works on Linux and macOS (including the stock bash 3.2).
 set -euo pipefail
-
-# Homebrew isn't always on PATH (cron, launchd, non-login shells).
-for p in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin"; do
-	[[ -d $p && ":$PATH:" != *":$p:"* ]] && PATH="$p:$PATH"
-done
-export PATH
-
-die() { echo "dotsync: $*" >&2; exit 1; }
-for cmd in chezmoi git; do
-	command -v "$cmd" >/dev/null 2>&1 || die "$cmd not found in PATH"
-done
 
 msg=""
 dry=0
 new=()
 
-usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while (($#)); do
 	case "$1" in
@@ -41,38 +28,22 @@ cd "$src"
 if ((dry)); then
 	echo "== changed tracked files (home -> repo) =="
 	chezmoi status | grep -E '^.M|^M' || echo "(none)"
-	if ((${#new[@]})); then printf 'would add: %s\n' "${new[@]}"; fi
+	((${#new[@]})) && printf 'would add: %s\n' "${new[@]}"
 	exit 0
 fi
 
 chezmoi re-add
-if ((${#new[@]})); then chezmoi add "${new[@]}"; fi
+((${#new[@]})) && chezmoi add "${new[@]}"
 
 git add -A
 if git diff --cached --quiet; then
 	echo "dotsync: nothing to commit"
 else
 	if [[ -z $msg ]]; then
-		# Turn chezmoi source names back into target names (dot_foo -> .foo).
-		# awk instead of sed -E so it behaves the same with BSD and GNU tools.
-		msg=$(git diff --cached --name-only | awk '
-			{
-				n = split($0, part, "/")
-				out = ""
-				for (i = 1; i <= n; i++) {
-					s = part[i]
-					while (match(s, /^(private|executable|readonly|empty|exact|encrypted|symlink|create|modify|literal)_/))
-						s = substr(s, RLENGTH + 1)
-					sub(/^dot_/, ".", s)
-					sub(/\.tmpl$/, "", s)
-					out = out (i > 1 ? "/" : "") s
-				}
-				if (NR <= 5) files = files (NR > 1 ? ", " : "") out
-			}
-			END {
-				if (NR > 5) files = files " (+" NR - 5 " more)"
-				print "Update " files
-			}')
+		files=$(git diff --cached --name-only | sed -E 's#(^|/)((private|executable|readonly|empty)_)+#\1#g; s#(^|/)dot_#\1.#g' | head -5 | paste -sd, - | sed 's/,/, /g')
+		count=$(git diff --cached --name-only | wc -l)
+		((count > 5)) && files+=" (+$((count - 5)) more)"
+		msg="Update $files"
 	fi
 	git diff --cached --stat | tail -n 20
 	# pre-commit hook (gitleaks) blocks secrets here

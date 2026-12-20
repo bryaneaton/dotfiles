@@ -1,12 +1,2 @@
-[user]
-	name = Bryan Eaton
-	useConfigOnly = true
-
-[includeIf "gitdir:~/Sync/medaxion/"]
-	path = ~/.gitconfig-medaxion
-
-[includeIf "hasconfig:remote.*.url:git@github.com:Medaxion/**"]
-	path = ~/.gitconfig-medaxion
-
 [credential]
 	helper = store
