@@ -2,9 +2,13 @@ export VISUAL=nvim
 export EDITOR=nvim
 # source /usr/share/cachyos-fish-config/cachyos-config.fish
 alias vim='nvim'
-atuin init fish | source
-zoxide init fish | source
-eval "$(jira completion fish)"
+if command -q atuin
+    atuin init fish | source
+end
+
+if command -q zoxide
+    zoxide init fish | source
+end
 
 # source ~/Sync/airflow/.venv/bin/activate.fish
 source ~/.config/fish/scripts/format_files
