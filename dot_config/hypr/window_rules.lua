@@ -88,20 +88,10 @@ rule({
 })
 rule({ name = "windowrule-48", match = { title = "cava$" }, opacity = "1.0 1.0 1.0", tile = true })
 rule({ name = "windowrule-49", match = { title = "^(.*)cava(.*)$" }, opacity = "1.0 override" })
--- Let HOI4 manage fullscreen to avoid a compositor/game resolution mismatch.
-rule({
-	name = "hoi4",
-	match = { class = "^(hoi4(\\.exe)?|steam_app_394360)$" },
-	monitor = "DP-2",
-	workspace = "10",
-	no_anim = true,
-	no_blur = true,
-	opaque = true,
-	idle_inhibit = "focus",
-})
+rule({ name = "windowrule-50", match = { class = "^hoi4(\\.exe)?$" }, fullscreen = true, monitor = "DP-2", workspace = "10" })
 rule({
 	name = "windowrule-51",
-	match = { class = "^steam_app_\\d+$", initial_class = "negative:^steam_app_394360$" },
+	match = { class = "^steam_app_\\d+$" },
 	fullscreen = true,
 	monitor = "DP-2",
 	workspace = "10",
