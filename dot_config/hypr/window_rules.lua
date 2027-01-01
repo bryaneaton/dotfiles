@@ -88,7 +88,13 @@ rule({
 })
 rule({ name = "windowrule-48", match = { title = "cava$" }, opacity = "1.0 1.0 1.0", tile = true })
 rule({ name = "windowrule-49", match = { title = "^(.*)cava(.*)$" }, opacity = "1.0 override" })
-rule({ name = "windowrule-50", match = { class = "^hoi4(\\.exe)?$" }, fullscreen = true, monitor = "DP-2", workspace = "10" })
+rule({
+	name = "windowrule-50",
+	match = { class = "^hoi4(\\.exe)?$" },
+	fullscreen = true,
+	monitor = "DP-2",
+	workspace = "10",
+})
 rule({
 	name = "windowrule-51",
 	match = { class = "^steam_app_\\d+$" },
@@ -115,7 +121,11 @@ rule({ name = "windowrule-68", match = { class = "^([Ss]ignal)$" }, workspace = 
 rule({ name = "windowrule-69", match = { class = "^jetbrains-pycharm-ce$" }, opaque = true, workspace = "4" })
 rule({ name = "windowrule-70", match = { class = "^(jetbrains-studio)$" }, workspace = "7" })
 rule({ name = "windowrule-71", match = { class = "^([Ss]lack)$" }, workspace = "3" })
-rule({ name = "outlook-pwa", match = { class = "^(chrome-eoficlgicibekocmfdomjbfnjmehnhcd-Default)$" }, workspace = "3" })
+rule({
+	name = "outlook-pwa",
+	match = { class = "^(chrome-eoficlgicibekocmfdomjbfnjmehnhcd-Default)$" },
+	workspace = "3",
+})
 rule({ name = "tmog-workspace", match = { class = "^com\\.tmog\\.taskmanager$" }, workspace = "5", fullscreen = false })
 rule({
 	name = "windowrule-72",
